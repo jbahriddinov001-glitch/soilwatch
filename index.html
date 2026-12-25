@@ -1191,7 +1191,7 @@ try { mapApi = makeMap(); } catch (e) {
   var mv = $('#mapview'); mv.className = 'map fallback'; mv.textContent = ''; $('#maphint').hidden = true;
   mv.appendChild(el('b', '', 'The map could not start')); mv.appendChild(el('span', '', 'The basin buttons, statistics and CSV download still work.'));
 }
-/* ---- latest satellite conditions: live.json is refreshed by src/live.py, separately from this page ---- */
+/* ---- latest satellite conditions: live.json is refreshed by a GitHub Actions job in the website repo ---- */
 var LIVE = [['NDVI', 'Greenness (NDVI)'], ['SI1', 'Soil brightness (SI1)'], ['NDSI_SWIR', 'SWIR index (NDSI_SWIR)']];
 function day(iso, back) {
   var d = new Date(iso.slice(0, 10) + 'T00:00:00Z'); if (back) d.setUTCDate(d.getUTCDate() - back);
@@ -1213,9 +1213,10 @@ function liveTable(d) {
     body.appendChild(tr);
   });
   head.appendChild(h); t.appendChild(head); t.appendChild(body); scroll.appendChild(t); wrap.appendChild(scroll);
-  var old = (Date.now() - new Date(d.checked)) / 864e5, note = el('p', 'muted', 'Last checked ' + day(d.checked) + '. Checked about once a day. Cropland seen: fields with at least one view free of cloud and snow in both years.');
+  var when = new Date(d.checked).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' });
+  var old = (Date.now() - new Date(d.checked)) / 864e5, note = el('p', 'muted', 'Last checked ' + when + ' (Tashkent time). Checked about every 2 hours, but new images arrive only every few days. Cropland seen: fields with at least one view free of cloud and snow in both years.');
   note.style.margin = '10px 0 0'; box.textContent = '';
-  if (old > 4) { var a = el('p', 'pill warn', 'These numbers are ' + Math.floor(old) + ' days old'); a.style.margin = '0 0 10px'; box.appendChild(a); }
+  if (old > 2) { var a = el('p', 'pill warn', 'These numbers are ' + Math.floor(old) + ' days old'); a.style.margin = '0 0 10px'; box.appendChild(a); }
   t.setAttribute('aria-label', 'Latest satellite conditions by basin');
   scroll.addEventListener('scroll', function () { fade(wrap); }, { passive: true });
   box.appendChild(cap); box.appendChild(wrap); box.appendChild(note); fade(wrap);

@@ -1,0 +1,36 @@
+name: Refresh satellite conditions
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write   # keyless sign-in to Google, no stored secret
+concurrency:
+  group: refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -q earthengine-api==1.7.57 pytest
+      - run: python -m pytest -q test_refresh.py
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: projects/213191628493/locations/global/workloadIdentityPools/github/providers/soilwatch
+          service_account: soilwatch-refresh@saltwatch-uz.iam.gserviceaccount.com
+      - run: python refresh.py
+        env:
+          GCP_PROJECT_ID: saltwatch-uz
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live.json
+          git commit -q -m "Update satellite conditions $(date -u +'%F %H:%M') UTC"
+          git pull -q --rebase
+          git push -q
