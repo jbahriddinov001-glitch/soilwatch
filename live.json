@@ -1,0 +1,73 @@
+{
+ "checked": "2026-12-25T15:57:49+00:00",
+ "window_days": 30,
+ "windows": {
+  "now": [
+   "2026-11-26",
+   "2026-12-26"
+  ],
+  "before": [
+   "2025-11-26",
+   "2025-12-26"
+  ]
+ },
+ "basins": {
+  "syrdarya": {
+   "latest_clear": "2026-12-24",
+   "image_dates": 13,
+   "share": 1.0,
+   "values": {
+    "NDVI": {
+     "now": 0.168,
+     "before": 0.154
+    },
+    "SI1": {
+     "now": 0.146,
+     "before": 0.217
+    },
+    "NDSI_SWIR": {
+     "now": 0.13,
+     "before": 0.132
+    }
+   }
+  },
+  "khorezm": {
+   "latest_clear": "2026-12-25",
+   "image_dates": 8,
+   "share": 1.0,
+   "values": {
+    "NDVI": {
+     "now": 0.176,
+     "before": 0.191
+    },
+    "SI1": {
+     "now": 0.194,
+     "before": 0.192
+    },
+    "NDSI_SWIR": {
+     "now": 0.089,
+     "before": 0.112
+    }
+   }
+  },
+  "samarkand": {
+   "latest_clear": "2026-12-24",
+   "image_dates": 13,
+   "share": 1.0,
+   "values": {
+    "NDVI": {
+     "now": 0.269,
+     "before": 0.158
+    },
+    "SI1": {
+     "now": 0.119,
+     "before": 0.178
+    },
+    "NDSI_SWIR": {
+     "now": 0.151,
+     "before": 0.116
+    }
+   }
+  }
+ }
+}
