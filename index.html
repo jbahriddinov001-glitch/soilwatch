@@ -817,7 +817,7 @@ dialog.box[open]{display:flex;flex-direction:column}
 <nav class="nav" aria-label="Main navigation"><div class="wrap"><div class="tabs" role="tablist" aria-label="Views">
 <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="true">Explore salinity</button>
 <button type="button" role="tab" id="tab-audit" aria-controls="audit" aria-selected="false">Model audit</button></div>
-<div class="links"><a href="#map" data-tab="tab-explore">Map</a><a href="#classes" data-tab="tab-explore">Classes</a><a href="#basins" data-tab="tab-explore">Basins</a><a href="#change" data-tab="tab-explore">Change over time</a><a href="#results" data-tab="tab-audit">Results</a><a href="#hyp" data-tab="tab-audit">Hypotheses</a><a href="#tables" data-tab="tab-audit">Tables</a><a href="#figures" data-tab="tab-audit">Figures</a><a href="#limits" data-tab="tab-audit">Limitations</a><a href="#methods" data-tab="tab-audit">Terms and data</a></div><button type="button" class="btn" id="theme"><span aria-hidden="true">☾</span> <span class="tx">Dark</span></button></div></nav>
+<div class="links"><a href="#map" data-tab="tab-explore">Map</a><a href="#live" data-tab="tab-explore">Latest satellite</a><a href="#classes" data-tab="tab-explore">Classes</a><a href="#basins" data-tab="tab-explore">Basins</a><a href="#change" data-tab="tab-explore">Change over time</a><a href="#results" data-tab="tab-audit">Results</a><a href="#hyp" data-tab="tab-audit">Hypotheses</a><a href="#tables" data-tab="tab-audit">Tables</a><a href="#figures" data-tab="tab-audit">Figures</a><a href="#limits" data-tab="tab-audit">Limitations</a><a href="#methods" data-tab="tab-audit">Terms and data</a></div><button type="button" class="btn" id="theme"><span aria-hidden="true">☾</span> <span class="tx">Dark</span></button></div></nav>
 <main id="main" tabindex="-1" class="wrap">
 <noscript><p class="banner">The map, filters and sorting need JavaScript. All text, tables and figures are below.</p></noscript>
 <div id="explore" role="tabpanel" aria-labelledby="tab-explore">
@@ -832,6 +832,8 @@ dialog.box[open]{display:flex;flex-direction:column}
 <div class="maplegend" id="maplegend"></div><p class="muted" id="mapstatus" role="status" hidden>The background map could not load. Points and borders are still shown.</p>
 <p class="muted" style="margin-top:8px">Select a point for details. </p></div>
 <div class="card side" id="side" aria-live="polite"></div></div></section>
+<section id="live"><h2>Latest satellite conditions</h2><p class="lede"><b>This is not salinity.</b> It shows how the fields look from space now, compared with the same dates a year earlier. Weather, irrigation and crop choice can all change these numbers. The study results on this page do not use them.</p>
+<div class="card" id="livebox"><p class="muted" style="margin:0">These numbers load on the project website. They are not included in a saved copy of this page.</p></div></section>
 <section id="classes"><h2>What the salinity classes mean</h2><p class="lede">Salinity is measured by <button type="button" class="term" data-term="ECe">electrical conductivity (ECe)</button>: saltier soil conducts electricity better. The ranges come from Table 1 of <a href="https://doi.org/10.1016/j.rse.2019.111260" target="_blank" rel="noopener noreferrer">Ivushkin et al. (2019)</a>, with map codes matched to its classes in order.</p>
 <div class="classes"><div class="card cls"><span class="sw" style="background:#84b9f3"></span><div><b>Class 0: Non-saline</b>&lt;2 dS/m<p>Salt has little or no effect on most crops.</p></div></div><div class="card cls"><span class="sw" style="background:#338ced"></span><div><b>Class 1: Slightly saline</b>2–4 dS/m<p>Salt-sensitive crops may yield less.</p></div></div><div class="card cls"><span class="sw" style="background:#2370cd"></span><div><b>Class 2: Moderately saline</b>4–8 dS/m<p>Many crops yield less.</p></div></div><div class="card cls"><span class="sw" style="background:#1757ac"></span><div><b>Class 3: Highly saline</b>8–16 dS/m<p>Only salt-tolerant crops yield well.</p></div></div></div></section>
 <section id="basins"><h2>How the basins compare</h2><p class="lede">Classes from the 2016 reference map at the sampled cropland points. In the reference map, 58% of Samarkand points are class 1 or higher, compared with 27% in Syrdarya. So Samarkand is not a low-salinity area here, and it works only as a weak negative control.</p>
@@ -861,7 +863,7 @@ dialog.box[open]{display:flex;flex-direction:column}
 <section id="methods"><h2>Terms and data</h2><div class="card"><dl class="gloss"><div><dt>macro F1</dt><dd>A score from 0 to 1 for how well the model finds each class. Every class counts equally, so a model cannot score well by ignoring rare ones.</dd></div><div><dt>ECe</dt><dd>Electrical conductivity of water extracted from saturated soil, in decisiemens per metre (dS/m). Higher means saltier.</dd></div><div><dt>SWIR</dt><dd>Shortwave infrared: light just beyond what we can see. It responds to soil moisture and minerals. Sentinel-2 measures it in bands B11 and B12.</dd></div><div><dt>NDSI_SWIR</dt><dd>An index that compares the two shortwave-infrared bands: (B11 − B12) ÷ (B11 + B12).</dd></div><div><dt>bare-soil window</dt><dd>1 March to 25 April, when most fields are bare and the soil itself is visible.</dd></div><div><dt>peak-canopy window</dt><dd>1 July to 31 August, when crops are fullest and salt stress can show in the plants.</dd></div><div><dt>spatial block CV</dt><dd>A fair test: the area is cut into blocks of about 5 km, and the model is tested only on blocks it did not train on. CV means cross-validation.</dd></div><div><dt>SHAP</dt><dd>A method that measures how much each input pushes the model&#x27;s predictions up or down.</dd></div></dl></div>
 <h3 style="margin:22px 0 10px">Downloads</h3><div class="seg"><a class="btn" href="metrics_summary.json" download>All metrics (JSON)</a> <a class="btn" href="ablation_table.csv" download>Every model and feature set (CSV)</a> <a class="btn" href="feature_importance.csv" download>Feature importance (CSV)</a></div></section></div>
 </main>
-<footer><div class="wrap">Results from the full run of 2026-12-19. Page built 2026-12-22. RSEF 2027, Earth and Environmental Sciences.<br>
+<footer><div class="wrap">Results from the full run of 2026-12-19. Page built 2026-12-25. RSEF 2027, Earth and Environmental Sciences.<br>
 Data: Copernicus Sentinel-2 (ESA), Cloud Score+ (Google), ESA WorldCover v200, Ivushkin et al. (2019), USDOS LSIB, FAO GAUL 2025. Map library: Leaflet.</div></footer>
 <dialog class="box" id="lightbox" aria-labelledby="lb-title"><div class="lb-top"><b id="lb-title"></b><button type="button" class="btn" id="lb-prev">← Previous</button><button type="button" class="btn" id="lb-next">Next →</button>
 <button type="button" class="btn" id="lb-zoom" aria-pressed="false">Zoom</button><button type="button" class="btn" id="lb-close">Close</button></div><div class="lb-view" tabindex="0" role="region" aria-label="Figure"></div><div class="lb-cap"></div></dialog>
@@ -1189,6 +1191,37 @@ try { mapApi = makeMap(); } catch (e) {
   var mv = $('#mapview'); mv.className = 'map fallback'; mv.textContent = ''; $('#maphint').hidden = true;
   mv.appendChild(el('b', '', 'The map could not start')); mv.appendChild(el('span', '', 'The basin buttons, statistics and CSV download still work.'));
 }
+/* ---- latest satellite conditions: live.json is refreshed by src/live.py, separately from this page ---- */
+var LIVE = [['NDVI', 'Greenness (NDVI)'], ['SI1', 'Soil brightness (SI1)'], ['NDSI_SWIR', 'SWIR index (NDSI_SWIR)']];
+function day(iso, back) {
+  var d = new Date(iso.slice(0, 10) + 'T00:00:00Z'); if (back) d.setUTCDate(d.getUTCDate() - back);
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+function liveTable(d) {
+  var box = $('#livebox'), t = el('table'), h = el('tr'), body = el('tbody'), head = el('thead'), scroll = el('div', 'scroll'), wrap = el('div', 'tbl');
+  var w = d.windows, span = function (x) { return day(x[0]) + ' to ' + day(x[1], 1); };
+  var cap = el('p', 'muted', 'Middle (median) value across cropland, ' + span(w.now) + '. In brackets: change from ' + span(w.before) + '.');
+  ['Basin'].concat(LIVE.map(function (i) { return i[1]; }), ['Latest clear image', 'Cropland seen']).forEach(function (x) { var c = el('th', '', x); c.scope = 'col'; h.appendChild(c); });
+  Object.keys(d.basins).forEach(function (b) {
+    var r = d.basins[b], tr = el('tr'), th = el('th', '', b.charAt(0).toUpperCase() + b.slice(1)); th.scope = 'row'; tr.appendChild(th);
+    LIVE.forEach(function (i) {
+      var v = r.values && r.values[i[0]], c = el('td', '', v ? v.now.toFixed(3).replace('-', '−') : 'Too cloudy');
+      if (v) c.appendChild(el('span', 'ci', '(' + signed(v.now - v.before) + ')'));
+      tr.appendChild(c);
+    });
+    tr.appendChild(el('td', '', r.latest_clear ? day(r.latest_clear) : 'None')); tr.appendChild(el('td', '', pct(r.share)));
+    body.appendChild(tr);
+  });
+  head.appendChild(h); t.appendChild(head); t.appendChild(body); scroll.appendChild(t); wrap.appendChild(scroll);
+  var old = (Date.now() - new Date(d.checked)) / 864e5, note = el('p', 'muted', 'Last checked ' + day(d.checked) + '. Checked about once a day. Cropland seen: fields with at least one view free of cloud and snow in both years.');
+  note.style.margin = '10px 0 0'; box.textContent = '';
+  if (old > 4) { var a = el('p', 'pill warn', 'These numbers are ' + Math.floor(old) + ' days old'); a.style.margin = '0 0 10px'; box.appendChild(a); }
+  t.setAttribute('aria-label', 'Latest satellite conditions by basin');
+  scroll.addEventListener('scroll', function () { fade(wrap); }, { passive: true });
+  box.appendChild(cap); box.appendChild(wrap); box.appendChild(note); fade(wrap);
+}
+if (/^https?:$/.test(location.protocol)) fetch('live.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(liveTable)
+  .catch(function (e) { console.error('SoilWatch live:', e); $('#livebox').firstElementChild.textContent = 'The latest satellite numbers could not load. Everything else on this page still works.'; });
 render();
 if (!goHash()) selectTab(tabs[0]);
 if (mapApi) mapApi.fit();
