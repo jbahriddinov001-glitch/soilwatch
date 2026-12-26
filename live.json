@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26T05:55:48+00:00",
+ "checked": "2026-12-26T13:07:44+00:00",
  "window_days": 30,
  "windows": {
   "now": [
@@ -14,7 +14,7 @@
  "basins": {
   "syrdarya": {
    "latest_clear": "2026-12-24",
-   "image_dates": 12,
+   "image_dates": 13,
    "share": 1.0,
    "values": {
     "NDVI": {
