@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T13:21:11+00:00",
+ "checked": "2026-12-27T23:57:02+00:00",
  "window_days": 30,
  "windows": {
   "now": [
@@ -51,12 +51,12 @@
    }
   },
   "samarkand": {
-   "latest_clear": "2026-12-24",
+   "latest_clear": "2026-12-27",
    "image_dates": 14,
    "share": 1.0,
    "values": {
     "NDVI": {
-     "now": 0.269,
+     "now": 0.277,
      "before": 0.154
     },
     "SI1": {
@@ -64,7 +64,7 @@
      "before": 0.182
     },
     "NDSI_SWIR": {
-     "now": 0.151,
+     "now": 0.149,
      "before": 0.114
     }
    }
