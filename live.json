@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T02:59:07+00:00",
+ "checked": "2026-12-29T12:36:12+00:00",
  "window_days": 30,
  "windows": {
   "now": [
@@ -14,7 +14,7 @@
  "basins": {
   "syrdarya": {
    "latest_clear": "2026-12-26",
-   "image_dates": 12,
+   "image_dates": 13,
    "share": 0.845,
    "values": {
     "NDVI": {
@@ -45,14 +45,14 @@
      "before": 0.188
     },
     "NDSI_SWIR": {
-     "now": 0.085,
+     "now": 0.083,
      "before": 0.111
     }
    }
   },
   "samarkand": {
    "latest_clear": "2026-12-27",
-   "image_dates": 13,
+   "image_dates": 14,
    "share": 0.96,
    "values": {
     "NDVI": {
