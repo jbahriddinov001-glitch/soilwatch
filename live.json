@@ -1,33 +1,33 @@
 {
- "checked": "2026-12-30T19:34:56+00:00",
+ "checked": "2026-12-31T01:04:29+00:00",
  "window_days": 30,
  "windows": {
   "now": [
-   "2026-12-01",
-   "2026-12-31"
+   "2026-12-02",
+   "2027-01-01"
   ],
   "before": [
-   "2025-12-01",
-   "2025-12-31"
+   "2025-12-02",
+   "2026-01-01"
   ]
  },
  "basins": {
   "syrdarya": {
    "latest_clear": "2026-12-29",
-   "image_dates": 13,
+   "image_dates": 12,
    "share": 0.845,
    "values": {
     "NDVI": {
      "now": 0.16,
-     "before": 0.137
+     "before": 0.145
     },
     "SI1": {
      "now": 0.15,
-     "before": 0.184
+     "before": 0.176
     },
     "NDSI_SWIR": {
      "now": 0.118,
-     "before": 0.12
+     "before": 0.119
     }
    }
   },
