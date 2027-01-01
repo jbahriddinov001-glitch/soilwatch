@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T06:57:50+00:00",
+ "checked": "2027-01-01T16:44:19+00:00",
  "window_days": 30,
  "windows": {
   "now": [
@@ -52,7 +52,7 @@
   },
   "samarkand": {
    "latest_clear": "2026-12-29",
-   "image_dates": 13,
+   "image_dates": 14,
    "share": 0.96,
    "values": {
     "NDVI": {
