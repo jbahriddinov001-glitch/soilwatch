@@ -1,14 +1,14 @@
 {
- "checked": "2027-01-01T16:44:19+00:00",
+ "checked": "2027-01-02T06:22:14+00:00",
  "window_days": 30,
  "windows": {
   "now": [
-   "2026-12-03",
-   "2027-01-02"
+   "2026-12-04",
+   "2027-01-03"
   ],
   "before": [
-   "2025-12-03",
-   "2026-01-02"
+   "2025-12-04",
+   "2026-01-03"
   ]
  },
  "basins": {
@@ -33,25 +33,25 @@
   },
   "khorezm": {
    "latest_clear": "2026-12-28",
-   "image_dates": 8,
+   "image_dates": 7,
    "share": 0.995,
    "values": {
     "NDVI": {
      "now": 0.168,
-     "before": 0.191
+     "before": 0.176
     },
     "SI1": {
      "now": 0.197,
-     "before": 0.188
+     "before": 0.187
     },
     "NDSI_SWIR": {
      "now": 0.083,
-     "before": 0.115
+     "before": 0.104
     }
    }
   },
   "samarkand": {
-   "latest_clear": "2026-12-29",
+   "latest_clear": "2027-01-01",
    "image_dates": 14,
    "share": 0.96,
    "values": {
@@ -64,7 +64,7 @@
      "before": 0.17
     },
     "NDSI_SWIR": {
-     "now": 0.147,
+     "now": 0.146,
      "before": 0.101
     }
    }
